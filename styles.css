@@ -1,0 +1,900 @@
+/* ==========================================================================
+   Design System & Overrides (V6 Interactive eCommerce Drawer)
+   ========================================================================== */
+:root {
+    --bg-color: #F8F9FA;
+    /* Ultra clean white base */
+    --text-primary: #111827;
+    /* Slate deep dark */
+    --text-muted: #6B7280;
+
+    /* Vibrant Pallete */
+    --vibrant-green: #10B981;
+    /* Fresh Emerald */
+    --vibrant-yellow: #F59E0B;
+    /* Sun Warm Amber */
+    --vibrant-orange: #F97316;
+    /* Zesty Orange */
+
+    --font-heading: 'Syncopate', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    overscroll-behavior: none;
+}
+
+/* Stop scrolling when drawer is open */
+body.drawer-open-lock {
+    overflow: hidden !important;
+}
+
+/* Utils */
+.mt-4 {
+    margin-top: 2rem;
+}
+
+.mb-2 {
+    margin-bottom: 1rem;
+}
+
+.mb-4 {
+    margin-bottom: 2rem;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.mw-600 {
+    max-width: 600px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.center-block {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.dark-text {
+    color: var(--text-primary);
+}
+
+.white-text {
+    color: #ffffff;
+}
+
+.vibrant-text {
+    color: var(--vibrant-green);
+}
+
+.text-shadow-deep {
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.shadow {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-lg {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.shadow-xl {
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.2);
+}
+
+/* Text Gradients */
+.text-gradient {
+    background: linear-gradient(135deg, var(--vibrant-green), var(--vibrant-yellow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.text-gradient-alt {
+    background: linear-gradient(135deg, var(--vibrant-orange), var(--vibrant-yellow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ==========================================================================
+   WebGL Canvas
+   ========================================================================== */
+#webgl-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   Base Layout & Typography
+   ========================================================================== */
+.scroll-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+}
+
+/* Panels */
+.panel {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 10vh 5vw;
+}
+
+.inverse-panel {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+}
+
+.center-content {
+    justify-content: center;
+    flex-direction: column;
+}
+
+.container-narrow {
+    max-width: 800px;
+    width: 100%;
+}
+
+.massive-title {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 10vw, 12rem);
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 0.9;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 2;
+}
+
+.massive-title.small {
+    font-size: clamp(2.5rem, 5vw, 6rem);
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 4rem);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.section-desc {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* Buttons */
+.btn-primary {
+    padding: 1rem 2rem;
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.large-btn {
+    padding: 1.2rem 3rem;
+    font-size: 1rem;
+}
+
+.vibrant-btn {
+    background: linear-gradient(135deg, var(--vibrant-green), var(--vibrant-yellow));
+    color: white;
+    border: none;
+    font-weight: 700;
+    box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);
+}
+
+/* Navigation */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 4rem;
+    z-index: 100;
+    color: var(--text-primary);
+    background: linear-gradient(to bottom, rgba(248, 249, 250, 0.95), transparent);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.vibrant-dot {
+    color: var(--vibrant-orange);
+}
+
+.nav-links {
+    display: flex;
+    gap: 3rem;
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.nav-link {
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--vibrant-green);
+}
+
+/* ==========================================================================
+   The Harvest (Full Parallax Banner)
+   ========================================================================== */
+.full-banner {
+    width: 100%;
+    height: 80vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.banner-parallax-wrapper {
+    position: absolute;
+    top: -20%;
+    left: 0;
+    width: 100%;
+    height: 140%;
+    z-index: 1;
+}
+
+.banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.banner-overlay {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.2);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.banner-desc {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    margin-top: 1rem;
+}
+
+/* ==========================================================================
+   Collage / Ingredients / Stories / Vitality (Truncated for brevity, un-altered layout)
+   ========================================================================== */
+.hero-panel {
+    justify-content: center;
+    text-align: center;
+    min-height: 120vh;
+}
+
+.floating-product-container {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    width: clamp(300px, 40vw, 600px);
+    pointer-events: none;
+}
+
+.product-image {
+    width: 100%;
+    height: auto;
+    border-radius: 30px;
+    object-fit: cover;
+    filter: drop-shadow(0 40px 50px rgba(16, 185, 129, 0.15));
+}
+
+.collage-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4rem;
+}
+
+.collage-text {
+    flex: 1;
+    max-width: 500px;
+}
+
+.stats-grid {
+    display: flex;
+    gap: 3rem;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-num {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+}
+
+.collage-images {
+    flex: 1;
+    position: relative;
+    height: 70vh;
+}
+
+.c-img {
+    position: absolute;
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.c-img-1 {
+    width: 60%;
+    height: 60%;
+    top: 0;
+    right: 0;
+    z-index: 1;
+}
+
+.c-img-2 {
+    width: 50%;
+    height: 50%;
+    bottom: 10%;
+    left: 10%;
+    z-index: 2;
+    border: 10px solid var(--bg-color);
+}
+
+.horizontal-scroll-section {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-color);
+    z-index: 20;
+}
+
+.horizontal-scroll-wrapper {
+    display: flex;
+    width: 300vw;
+    height: 100vh;
+}
+
+.h-panel {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5vw;
+    padding: 0 10vw;
+}
+
+.h-content {
+    flex: 1;
+    max-width: 500px;
+}
+
+.chapter {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--vibrant-green);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+}
+
+.h-desc {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-top: 1rem;
+}
+
+.h-img {
+    flex: 1;
+    max-width: 40vw;
+    height: 60vh;
+    object-fit: cover;
+    border-radius: 30px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+}
+
+.info-split-panel {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: #ffffff;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.split-img-wrapper {
+    flex: 1;
+    height: 100vh;
+}
+
+.split-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.split-text-wrapper {
+    flex: 1;
+    padding: 10vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Recipes */
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem;
+    width: 100%;
+    margin-top: 4rem;
+}
+
+.recipe-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 400px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+    transition: transform 0.4s ease;
+}
+
+.recipe-card:hover {
+    transform: translateY(-10px);
+}
+
+.recipe-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.recipe-card:hover img {
+    transform: scale(1.05);
+}
+
+.rc-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    color: white;
+    transform: translateY(20px);
+    opacity: 0.9;
+    transition: all 0.4s ease;
+}
+
+.recipe-card:hover .rc-info {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.rc-info h3 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.rc-info p {
+    font-size: 0.9rem;
+    color: #e5e7eb;
+}
+
+.rc-1 {
+    grid-column: 1 / 7;
+    height: 500px;
+}
+
+.rc-2 {
+    grid-column: 7 / 13;
+    height: 400px;
+    margin-top: 100px;
+}
+
+.rc-3 {
+    grid-column: 1 / 6;
+    height: 450px;
+    margin-top: -50px;
+}
+
+.rc-4 {
+    grid-column: 6 / 13;
+    height: 500px;
+}
+
+/* Footer */
+.cta-panel {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    background: linear-gradient(to top, rgba(245, 158, 11, 0.05), transparent);
+    padding-top: 15vh;
+}
+
+.packaging-reveal {
+    max-width: 400px;
+    width: 100%;
+}
+
+.packaging-img {
+    width: 100%;
+    auto;
+    border-radius: 20px;
+}
+
+.cta-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.minimal-footer {
+    position: absolute;
+    bottom: 2rem;
+    width: 100%;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 1.5rem 2rem;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .massive-title {
+        font-size: clamp(3rem, 12vw, 5rem);
+    }
+
+    .collage-panel {
+        flex-direction: column;
+    }
+
+    .collage-images {
+        width: 100%;
+        height: 50vh;
+    }
+
+    .h-panel {
+        flex-direction: column;
+        text-align: center;
+        padding: 0 5vw;
+    }
+
+    .h-img {
+        width: 80vw;
+        height: 30vh;
+        margin-top: 2rem;
+    }
+
+    .info-split-panel {
+        flex-direction: column;
+    }
+
+    .split-img-wrapper {
+        height: 50vh;
+    }
+
+    .split-text-wrapper {
+        padding: 10vw 5vw;
+    }
+
+    .recipe-card {
+        grid-column: 1 / -1 !important;
+        height: 350px !important;
+        margin-top: 0 !important;
+    }
+}
+
+/* ==========================================================================
+   Order Drawer (NEW V6 eCommerce UI)
+   ========================================================================== */
+
+/* Overlay */
+.drawer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(17, 24, 39, 0.4);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s ease;
+}
+
+.drawer-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* The Drawer */
+.order-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    max-width: 450px;
+    height: 100vh;
+    background: #ffffff;
+    z-index: 1001;
+    box-shadow: -20px 0 50px rgba(0, 0, 0, 0.1);
+    transform: translateX(100%);
+    transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.order-drawer.open {
+    transform: translateX(0);
+}
+
+/* Header */
+.drawer-header {
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.drawer-title {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.close-drawer-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: color 0.3s;
+    line-height: 1;
+}
+
+.close-drawer-btn:hover {
+    color: var(--text-primary);
+}
+
+/* Body */
+.drawer-body {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+/* Product Info */
+.drawer-product {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.drawer-product-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.product-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.product-weight {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.product-price {
+    font-weight: 700;
+    color: var(--vibrant-green);
+    font-size: 1.1rem;
+}
+
+.drawer-divider {
+    border: none;
+    border-top: 1px solid #f3f4f6;
+    margin: 2rem 0;
+}
+
+/* Options & Frequency Pills */
+.options-title {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+}
+
+.pill-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.pill {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.pill:hover {
+    border-color: var(--vibrant-green);
+    background: rgba(16, 185, 129, 0.02);
+}
+
+.pill.active {
+    border-color: var(--vibrant-green);
+    background: rgba(16, 185, 129, 0.05);
+    color: var(--vibrant-green);
+}
+
+.pill input {
+    display: none;
+}
+
+/* hide ugly default radio */
+
+/* Quantity Selector */
+.drawer-quantity-wrapper {
+    margin-top: 2rem;
+}
+
+.quantity-controls {
+    display: inline-flex;
+    align-items: center;
+    border: 2px solid #e5e7eb;
+    border-radius: 50px;
+    padding: 0.2rem;
+    background: white;
+}
+
+.qty-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: #f3f4f6;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.qty-btn:hover {
+    background: #e5e7eb;
+}
+
+#qty-input {
+    width: 50px;
+    text-align: center;
+    border: none;
+    background: transparent;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+#qty-input:focus {
+    outline: none;
+}
+
+/* Footer */
+.drawer-footer {
+    padding: 2rem;
+    border-top: 1px solid #f3f4f6;
+    background: #fafafa;
+}
+
+.subtotal-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.tax-notice {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.checkout-btn {
+    padding: 1.2rem;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+}

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tofu | Vibrant, Natural, Premium</title>
+
+    <!-- Google Fonts: Syncopate/Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Syncopate:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- GSAP & Lenis for Animation/Scroll -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+</head>
+
+<body>
+
+    <!-- WebGL Canvas Background -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">TOFU<span class="vibrant-dot">.</span></div>
+        <div class="nav-links">
+            <a href="#product" class="nav-link">Essence</a>
+            <a href="#ingredients" class="nav-link">Craft</a>
+            <a href="#harvest" class="nav-link">Origin</a>
+            <a href="#recipes" class="nav-link">Taste</a>
+        </div>
+        <button class="btn-primary magnetic-btn vibrant-btn order-trigger">Order Fresh</button>
+    </nav>
+
+    <!-- Scroll Content -->
+    <main class="scroll-container">
+
+        <!-- ================= 1. HERO SECTION ================= -->
+        <section class="panel hero-panel" id="product">
+            <div class="hero-content">
+                <h1 class="massive-title dark-text" id="title-1">PURE <span class="text-gradient">SOY</span></h1>
+                <p class="hero-subtext">Vibrant energy. Uncompromised taste.</p>
+            </div>
+
+            <div class="floating-product-container parallax-img-1">
+                <img src="assets/tofu-hero.jpg" alt="Fresh Premium Tofu" class="product-image shadow">
+            </div>
+        </section>
+
+        <!-- ================= 2. THE HARVEST (Full Parallax Banner) ================= -->
+        <section class="full-banner" id="harvest">
+            <div class="banner-parallax-wrapper">
+                <img src="assets/soybean_farm_landscape.png" alt="Lush Soybean Farm Landscape" class="banner-img">
+            </div>
+            <div class="banner-overlay">
+                <h2 class="massive-title small white-text text-shadow-deep">THE <br>HARVEST</h2>
+                <p class="banner-desc white-text">Rooted in nutrient-dense soil under open skies. <br>We source
+                    exclusively from sustainable, organic farms.</p>
+            </div>
+        </section>
+
+        <!-- ================= 3. INGREDIENTS/CRAFT (Collage Layout) ================= -->
+        <section class="panel collage-panel" id="ingredients">
+            <div class="collage-text fade-up-element">
+                <h2 class="section-title dark-text">NATURE'S <br><span class="text-gradient-alt">PALETTE</span></h2>
+                <p class="section-desc">Every block is crafted to retain natural colors, vital proteins, and an
+                    incredibly fresh, light profile. Simple ingredients, extraordinary result.</p>
+
+                <div class="stats-grid mt-4">
+                    <div class="stat-box">
+                        <span class="stat-num vibrant-text">100%</span>
+                        <span class="stat-label">Organic Yield</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num vibrant-text">0g</span>
+                        <span class="stat-label">Artificial Additives</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collage-images">
+                <img src="assets/fresh_soybeans.png" alt="Fresh Green Soybeans" class="c-img c-img-1 img-parallax-slow">
+                <img src="assets/soy_milk_splash.png" alt="Soy Milk Splash"
+                    class="c-img c-img-2 img-parallax-fast shadow">
+            </div>
+        </section>
+
+        <!-- ================= 4. THE CRAFT / MACRO TEXTURE ================= -->
+        <section class="panel inverse-panel center-content" id="texture">
+            <div class="container-narrow text-center">
+                <h2 class="massive-title small dark-text mb-2">PURE <span class="text-gradient">FORM</span></h2>
+                <p class="section-desc mb-4">A closer look reveals the absolute purity of our silken blocks.
+                    <br>Delicate, porous, and ready to absorb profound flavors.
+                </p>
+                <div class="macro-showcase shadow-lg reveal-scale">
+                    <img src="assets/tofu_macro_texture.png" alt="Macro Texture of Tofu"
+                        style="width: 100%; border-radius: 20px;">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 5. PRODUCT STORY (Horizontal Scroll) ================= -->
+        <section class="horizontal-scroll-section" id="story">
+            <div class="horizontal-scroll-wrapper">
+                <div class="h-panel">
+                    <div class="h-content">
+                        <span class="chapter">Chapter 01</span>
+                        <h2 class="massive-title small dark-text">THE SEED</h2>
+                        <p class="h-desc">It begins in nutrient-rich, sun-drenched soil. We partner with independent
+                            farmers who cultivate vibrant green soybeans.</p>
+                    </div>
+                    <img src="assets/fresh_soybeans.png" class="h-img" alt="Fresh Organic Soybeans">
+                </div>
+
+                <div class="h-panel">
+                    <div class="h-content">
+                        <span class="chapter">Chapter 02</span>
+                        <h2 class="massive-title small dark-text"><span class="text-gradient">THE CRAFT</span></h2>
+                        <p class="h-desc">Tradition meets modern purity. The beans are slowly stone-ground, extracting
+                            an incredibly rich milk.</p>
+                    </div>
+                    <!-- Reuse the splash here as requested by previous timeline -->
+                    <img src="assets/soy_milk_splash.png" class="h-img" alt="Tofu Crafting process">
+                </div>
+
+                <div class="h-panel">
+                    <div class="h-content">
+                        <span class="chapter">Chapter 03</span>
+                        <h2 class="massive-title small dark-text">YOUR PLATE</h2>
+                        <p class="h-desc">The result is a versatile, vibrant protein source. Fuel your active lifestyle
+                            with clean energy.</p>
+                    </div>
+                    <img src="assets/people_eating_tofu.png" class="h-img" alt="Happy people eating healthy tofu salad">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 6. VITALITY (Lifestyle) ================= -->
+        <section class="info-split-panel" id="lifestyle">
+            <div class="split-img-wrapper reveal-slide-right">
+                <img src="assets/fitness_lifestyle.png" alt="Active Lifestyle Fitness" class="split-img">
+            </div>
+            <div class="split-text-wrapper fade-up-element">
+                <h2 class="section-title dark-text">FUEL FOR <br><span class="text-gradient">MOVEMENT</span></h2>
+                <p class="section-desc">Our tofu isn't just a meal; it's clean, sustained energy for those who live
+                    vividly. High in complete amino acids, low in saturated fats.</p>
+            </div>
+        </section>
+
+        <!-- ================= 7. CULINARY CANVAS (Recipes Grid) ================= -->
+        <section class="panel recipes-panel" id="recipes">
+            <div class="w-100 mb-4">
+                <h2 class="massive-title small dark-text text-center">CULINARY <span
+                        class="text-gradient-alt">CANVAS</span></h2>
+                <p class="text-center section-desc mw-600 center-block">Endless possibilities. From sizzling woks to
+                    rich broths, our blocks hold their shape and elevate every dish.</p>
+            </div>
+
+            <div class="recipe-grid">
+                <div class="recipe-card rc-1">
+                    <img src="assets/tofu_salad_recipe.png" alt="Tofu Salad">
+                    <div class="rc-info">
+                        <h3>Vibrant Greens Salad</h3>
+                        <p>Grilled cubes over fresh avocado</p>
+                    </div>
+                </div>
+                <div class="recipe-card rc-2">
+                    <img src="assets/tofu_stirfry_recipe.png" alt="Sizzling Stir Fry">
+                    <div class="rc-info">
+                        <h3>Sizzling Wok Stir-Fry</h3>
+                        <p>With broccoli & rich dark sauce</p>
+                    </div>
+                </div>
+                <div class="recipe-card rc-3">
+                    <img src="assets/tofu_ramen_recipe.png" alt="Vegetarian Ramen">
+                    <div class="rc-info">
+                        <h3>Golden Ramen Spa</h3>
+                        <p>Pan-fried tofu in creamy broth</p>
+                    </div>
+                </div>
+                <div class="recipe-card rc-4">
+                    <img src="assets/tofu_baked_recipe.png" alt="Crispy Baked Tofu">
+                    <div class="rc-info">
+                        <h3>Crispy Herbed Bites</h3>
+                        <p>Oven baked with fresh dipping sauce</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 8. FOOTER CTA & PACKAGING ================= -->
+        <section class="panel cta-panel">
+            <div class="packaging-reveal fade-up-element">
+                <!-- Using the generated minimalist packaging mockup -->
+                <img src="assets/tofu_packaging_mockup.png" alt="Premium Tofu Packaging"
+                    class="packaging-img shadow-xl">
+            </div>
+
+            <div class="cta-content mt-4 fade-up-element">
+                <h2 class="massive-title small dark-text">TASTE <span class="text-gradient">LIFE</span></h2>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem;">Experience the vibrant difference of true organic
+                    craft.</p>
+                <button class="btn-primary large-btn magnetic-btn vibrant-btn order-trigger">Shop Collection</button>
+            </div>
+
+            <footer class="minimal-footer dark-text">
+                <p>&copy; 2026 Vibrant Wellness. Nourish your soul.</p>
+            </footer>
+        </section>
+
+    </main>
+
+    <!-- ================= 9. ORDER DRAWER (Slide-out eCommerce UI) ================= -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <aside class="order-drawer" id="order-drawer">
+        <div class="drawer-header">
+            <h3 class="drawer-title">YOUR CART</h3>
+            <button class="close-drawer-btn" id="close-drawer">&times;</button>
+        </div>
+
+        <div class="drawer-body">
+            <!-- Product Details -->
+            <div class="drawer-product">
+                <img src="assets/tofu-hero.jpg" alt="Premium Tofu Block" class="drawer-product-img">
+                <div class="drawer-product-info">
+                    <h4 class="product-name">Pure Silken Tofu</h4>
+                    <p class="product-weight">16 oz (454g) Organic Block</p>
+                    <p class="product-price">$<span id="unit-price">6.00</span> USD</p>
+                </div>
+            </div>
+
+            <hr class="drawer-divider">
+
+            <!-- Purchase Options -->
+            <div class="drawer-options">
+                <h5 class="options-title">Frequency</h5>
+                <div class="pill-group">
+                    <label class="pill active">
+                        <input type="radio" name="frequency" value="one-time" checked>
+                        One Time
+                    </label>
+                    <label class="pill">
+                        <input type="radio" name="frequency" value="subscribe">
+                        Subscribe (Save 15%)
+                    </label>
+                </div>
+            </div>
+
+            <!-- Quantity Selector -->
+            <div class="drawer-quantity-wrapper">
+                <h5 class="options-title">Quantity</h5>
+                <div class="quantity-controls">
+                    <button class="qty-btn" id="qty-minus">-</button>
+                    <input type="number" id="qty-input" value="1" min="1" max="20" readonly>
+                    <button class="qty-btn" id="qty-plus">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="drawer-footer">
+            <div class="subtotal-row">
+                <span>Subtotal</span>
+                <span class="subtotal-price">$<span id="subtotal-amount">6.00</span></span>
+            </div>
+            <p class="tax-notice">Shipping & taxes calculated at checkout.</p>
+            <button class="btn-primary large-btn vibrant-btn w-100 mt-4 checkout-btn">Proceed to Checkout</button>
+        </div>
+    </aside>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
